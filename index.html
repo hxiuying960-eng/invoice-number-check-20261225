@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>インボイス登録番号 照合ワークシート｜小さな店舗の実務道具箱</title>
+<style>
+:root {
+  --bg: #F7F8FA;
+  --paper: #FFFFFF;
+  --ink: #1C252E;
+  --muted: #5A6572;
+  --line: #D6DCE3;
+  --line-strong: #B5C0CC;
+  --primary: #2F4A63;
+  --primary-dark: #22374B;
+  --primary-soft: #EEF3F7;
+  --ok: #2F6B5B;
+  --ok-bg: #EDF5F2;
+  --ok-bd: #B8D9CE;
+  --cancel: #B8772A;
+  --cancel-bg: #FDF6EC;
+  --cancel-bd: #E8CFA9;
+  --expired: #A63A32;
+  --expired-bg: #FBF0EF;
+  --expired-bd: #E6BAB7;
+  --check: #6B6B6B;
+  --check-bg: #F2F3F5;
+  --check-bd: #CFD4DA;
+  --font-sans: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans CJK JP", sans-serif;
+  --font-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* Header */
+.site-header {
+  background: var(--paper);
+  border-bottom: 2px solid var(--primary);
+}
+.header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid var(--primary);
+  color: var(--primary);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+.brand-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+.brand-sub {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pill-local {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border: 1px solid #C8D6E3;
+  padding: 4px 10px;
+  border-radius: 3px;
+}
+
+/* Main Container */
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 24px 56px;
+}
+
+/* Intro / Steps bar */
+.step-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.step-item {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 12px 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.step-num {
+  background: var(--primary);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.step-title { font-weight: 700; font-size: 13px; color: var(--ink); }
+.step-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+/* Panels */
+.panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  margin-bottom: 18px;
+}
+.panel-head {
+  padding: 12px 16px;
+  background: #FAFBFD;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.panel-head h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: 0.02em;
+}
+.panel-body {
+  padding: 16px;
+}
+
+/* Input Grid */
+.input-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 16px;
+}
+.drop-zone {
+  border: 1.5px dashed var(--line-strong);
+  background: #FAFBFD;
+  padding: 14px;
+  text-align: center;
+  transition: border-color 0.15s, background 0.15s;
+}
+.drop-zone.dragover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.drop-zone p { margin: 0 0 8px; font-size: 13px; color: var(--ink); }
+.drop-zone .hint { font-size: 11.5px; color: var(--muted); margin-bottom: 10px; }
+textarea.paste-box {
+  width: 100%;
+  min-height: 92px;
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink);
+  resize: vertical;
+  margin-top: 10px;
+}
+textarea.paste-box:focus, input[type="text"]:focus, input[type="date"]:focus, select:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  border-radius: 3px;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+.btn:hover { background: #F0F3F6; border-color: var(--primary); }
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+.btn-danger {
+  color: var(--expired);
+  border-color: var(--expired-bd);
+  background: #fff;
+}
+.btn-danger:hover { background: var(--expired-bg); border-color: var(--expired); }
+.btn-sm { padding: 4px 9px; font-size: 12px; }
+
+/* Master & Reference Date Bar */
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 160px;
+}
+.field-group label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.field-group input, .field-group select {
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-size: 13px;
+  font-family: var(--font-sans);
+  background: #fff;
+}
+
+/* Single Add Row */
+.single-add {
+  display: grid;
+  grid-template-columns: 1.3fr 1.1fr 1fr auto;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.single-add input {
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-size: 12.5px;
+}
+
+/* Summary KPI Strip */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.kpi-box {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  padding: 10px 12px;
+  border-left: 4px solid var(--primary);
+}
+.kpi-box.st-ok { border-left-color: var(--ok); }
+.kpi-box.st-cancel { border-left-color: var(--cancel); }
+.kpi-box.st-expired { border-left-color: var(--expired); }
+.kpi-box.st-check { border-left-color: var(--check); }
+.kpi-label { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.kpi-val { font-size: 22px; font-weight: 700; margin-top: 2px; line-height: 1.2; }
+.kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+/* Filter Toolbar */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.filter-tab {
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--muted);
+  border-radius: 3px;
+  cursor: pointer;
+}
+.filter-tab.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.search-input {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-size: 12.5px;
+  min-width: 220px;
+}
+
+/* Legend */
+.legend-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  padding: 8px 12px;
+  background: #FAFBFD;
+  border: 1px solid var(--line);
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.badge-ok { color: var(--ok); background: var(--ok-bg); border-color: var(--ok-bd); }
+.badge-cancel { color: var(--cancel); background: var(--cancel-bg); border-color: var(--cancel-bd); }
+.badge-expired { color: var(--expired); background: var(--expired-bg); border-color: var(--expired-bd); }
+.badge-check { color: var(--check); background: var(--check-bg); border-color: var(--check-bd); }
+
+/* Table */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--paper);
+  font-size: 12.5px;
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid #EAECEF;
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: #F1F4F7;
+  color: var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
+  border-bottom: 1.5px solid var(--line-strong);
+}
+tr:last-child td { border-bottom: none; }
+td:last-child, th:last-child { border-right: none; }
+.sub-norm {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.cd-ok { color: var(--ok); font-size: 11px; font-weight: 600; }
+.cd-ng { color: var(--expired); font-size: 11px; font-weight: 700; }
+.cd-empty { color: var(--muted); font-size: 11px; }
+.memo-input {
+  width: 100%;
+  min-width: 120px;
+  padding: 3px 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  font-size: 12px;
+  font-family: var(--font-sans);
+}
+.memo-input:hover, .memo-input:focus {
+  border-color: var(--line-strong);
+  background: #fff;
+}
+
+/* Disclaimer Box */
+.notice-box {
+  background: #FAFBFD;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--primary);
+  padding: 12px 16px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.notice-box strong { color: var(--ink); }
+
+/* Print Header (hidden on screen) */
+.print-header { display: none; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  background: var(--ink);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  z-index: 99;
+}
+.toast.show { opacity: 1; }
+
+/* Responsive 375px */
+@media (max-width: 820px) {
+  .step-strip { grid-template-columns: 1fr; }
+  .input-grid { grid-template-columns: 1fr; }
+  .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+  .single-add { grid-template-columns: 1fr; }
+  .container { padding: 16px 14px 48px; }
+  .header-inner { padding: 12px 14px; }
+  .search-input { width: 100%; min-width: 0; }
+}
+
+/* Print A4 Landscape */
+@media print {
+  @page { size: A4 landscape; margin: 10mm; }
+  body { background: #fff; font-size: 10.5px; }
+  .site-header, .step-strip, .no-print, .toolbar, .toast { display: none !important; }
+  .container { max-width: none; padding: 0; margin: 0; }
+  .panel { border: none; margin-bottom: 10px; }
+  .panel-head { display: none; }
+  .panel-body { padding: 0; }
+  .print-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2px solid #1C252E;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+  }
+  .print-header h1 { margin: 0; font-size: 15px; color: #1C252E; }
+  .print-meta { font-size: 10px; color: #333; text-align: right; }
+  .kpi-strip { grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 8px; }
+  .kpi-box { padding: 6px 8px; }
+  .kpi-val { font-size: 15px; }
+  .table-wrap { overflow: visible; border: 1px solid #888; }
+  table { font-size: 10px; }
+  th, td { padding: 5px 6px; border-color: #999; }
+  .col-action { display: none; }
+  .memo-input { border: none; padding: 0; font-size: 10px; }
+  .badge { border: 1px solid #333 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .notice-box { margin-top: 8px; padding: 6px 10px; font-size: 9.5px; border: 1px solid #888; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">照合</div>
+      <div>
+        <h1 class="brand-title">インボイス登録番号 照合ワークシート</h1>
+        <p class="brand-sub">取引先リストの形式・チェック数字・公表データ突合をブラウザ内で一括整理（外部送信ゼロ）</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span class="pill-local">完全オフライン・ブラウザ完結</span>
+      <button type="button" class="btn btn-sm" id="btnLoadSample">サンプル12社を読み込む</button>
+      <button type="button" class="btn btn-sm btn-danger" id="btnClearAll">全データ消去</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Print-only formal sheet header -->
+  <div class="print-header">
+    <div>
+      <h1>適格請求書発行事業者 登録番号 事前照合結果一覧表</h1>
+      <div style="font-size:10px;color:#555;margin-top:2px;">安心予約サポート｜小さな店舗の実務道具箱 照合ワークシート出力</div>
+    </div>
+    <div class="print-meta">
+      <div>使用データ基準日：<strong id="printBaseDate">2026-12-01（サンプル基準日）</strong></div>
+      <div>作成日時：<span id="printNow"></span></div>
+    </div>
+  </div>
+
+  <!-- 3-Step Guide -->
+  <section class="step-strip" aria-label="使い方3ステップ">
+    <div class="step-item">
+      <span class="step-num">STEP 1</span>
+      <div>
+        <div class="step-title">取引先リストを読み込む</div>
+        <div class="step-desc">CSV選択・Excelからの貼り付け・1件手入力に対応。株式会社／(株)や全角数字を自動正規化。</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <span class="step-num">STEP 2</span>
+      <div>
+        <div class="step-title">形式検証＋手元マスタ照合</div>
+        <div class="step-desc">T+13桁のチェック数字を即時検算し、国税庁公表データCSV（またはサンプル）と一括突合。</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <span class="step-num">STEP 3</span>
+      <div>
+        <div class="step-title">4色一覧を印刷・CSV出力</div>
+        <div class="step-desc">「登録済み／取消／失効／要確認」を記号付きで整理。A4横向き印刷とExcel用CSVに対応。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Input & Master Setup Panel -->
+  <section class="panel no-print">
+    <div class="panel-head">
+      <h2>1. 取引先データ入力・照合マスタ設定</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm" id="btnDownloadVendorSample">取引先サンプルCSV</button>
+        <button type="button" class="btn btn-sm" id="btnDownloadMasterSample">公表マスタサンプルCSV</button>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="input-grid">
+        <!-- Left: Vendor CSV / Paste -->
+        <div>
+          <div class="drop-zone" id="vendorDrop">
+            <p><strong>取引先リスト（CSV）</strong>をここにドラッグ＆ドロップ</p>
+            <div class="hint">列見出し例：取引先名, 登録番号, 所在地, メモ（UTF-8 / Shift-JIS 対応）</div>
+            <input type="file" id="vendorFile" accept=".csv,.txt" style="display:none">
+            <button type="button" class="btn btn-sm btn-primary" id="btnPickVendor">取引先CSVを選択</button>
+          </div>
+          <textarea class="paste-box" id="pasteArea" placeholder="または Excel / スプレッドシートからコピーした表をそのまま貼り付け（タブ区切り・カンマ区切り両対応）&#10;例：株式会社サンプル青葉製作所&#9;T1000001000101&#9;東京都サンプル区"></textarea>
+          <div style="display:flex;justify-content:flex-end;margin-top:6px;">
+            <button type="button" class="btn btn-sm" id="btnParsePaste">貼り付けデータを取り込む</button>
+          </div>
+        </div>
+
+        <!-- Right: Master CSV & Reference Date -->
+        <div>
+          <div class="meta-row">
+            <div class="field-group">
+              <label for="baseDateInput">使用データ基準日（印刷・CSVに明記）</label>
+              <input type="text" id="baseDateInput" value="2026-12-01（サンプル基準日）">
+            </div>
+          </div>
+          <div class="drop-zone" id="masterDrop" style="padding:12px;">
+            <p><strong>照合用 公表データCSV（任意）</strong></p>
+            <div class="hint" id="masterStatus">現在：内蔵サンプル公表データ（9社・架空）で照合中</div>
+            <input type="file" id="masterFile" accept=".csv,.txt" style="display:none">
+            <button type="button" class="btn btn-sm" id="btnPickMaster">公表データCSVを読み込む</button>
+          </div>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.55;">
+            ※公表データCSVを読み込まない場合でも、<strong>T+13桁の形式・チェック数字の検算・番号重複・名称正規化</strong>はオフラインでそのまま実行されます。
+          </div>
+        </div>
+      </div>
+
+      <!-- Single row quick add -->
+      <div class="single-add">
+        <input type="text" id="addName" placeholder="1件追加：取引先名（例：株式会社サンプル商店）">
+        <input type="text" id="addRegNo" placeholder="登録番号（例：T1000001000101 / 空欄可）" class="mono">
+        <input type="text" id="addMemo" placeholder="メモ（任意）">
+        <button type="button" class="btn btn-primary btn-sm" id="btnAddOne">＋ 1件追加して照合</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Results Panel -->
+  <section class="panel">
+    <div class="panel-head">
+      <h2>2. 照合結果一覧（4色判定・記号付き）</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
+        <button type="button" class="btn btn-sm btn-primary" id="btnPrint">A4横向きで印刷／PDF保存</button>
+        <button type="button" class="btn btn-sm" id="btnExportCsv">照合結果CSVを出力（Excel用）</button>
+      </div>
+    </div>
+    <div class="panel-body">
+      <!-- KPI Summary -->
+      <div class="kpi-strip">
+        <div class="kpi-box">
+          <div class="kpi-label">照合対象合計</div>
+          <div class="kpi-val mono" id="kpiTotal">0</div>
+          <div class="kpi-sub" id="kpiDup">重複番号：0件</div>
+        </div>
+        <div class="kpi-box st-ok">
+          <div class="kpi-label">✓ 登録済み</div>
+          <div class="kpi-val mono" id="kpiOk" style="color:var(--ok);">0</div>
+          <div class="kpi-sub">マスタ一致・形式正常</div>
+        </div>
+        <div class="kpi-box st-cancel">
+          <div class="kpi-label">△ 取消</div>
+          <div class="kpi-val mono" id="kpiCancel" style="color:var(--cancel);">0</div>
+          <div class="kpi-sub">登録取消日を検出</div>
+        </div>
+        <div class="kpi-box st-expired">
+          <div class="kpi-label">× 失効</div>
+          <div class="kpi-val mono" id="kpiExpired" style="color:var(--expired);">0</div>
+          <div class="kpi-sub">登録失効日を検出</div>
+        </div>
+        <div class="kpi-box st-check">
+          <div class="kpi-label">? 要確認</div>
+          <div class="kpi-val mono" id="kpiCheck" style="color:var(--check);">0</div>
+          <div class="kpi-sub" id="kpiCdErr">チェック数字誤り：0件</div>
+        </div>
+      </div>
+
+      <!-- Legend (visible on screen & print) -->
+      <div class="legend-bar">
+        <strong>判定凡例（白黒印刷対応）：</strong>
+        <span class="badge badge-ok">✓ 登録済み</span>
+        <span class="badge badge-cancel">△ 取消</span>
+        <span class="badge badge-expired">× 失効</span>
+        <span class="badge badge-check">? 要確認（見当たらない・誤記・名称差・手動指定）</span>
+        <span style="margin-left:auto;color:var(--muted);">使用データ基準日：<strong id="legendBaseDate" style="color:var(--ink);">2026-12-01（サンプル基準日）</strong></span>
+      </div>
+
+      <!-- Filter & Search -->
+      <div class="toolbar no-print">
+        <div class="filter-tabs" id="filterTabs">
+          <button type="button" class="filter-tab active" data-filter="ALL">すべて</button>
+          <button type="button" class="filter-tab" data-filter="登録済み">✓ 登録済み</button>
+          <button type="button" class="filter-tab" data-filter="取消">△ 取消</button>
+          <button type="button" class="filter-tab" data-filter="失効">× 失効</button>
+          <button type="button" class="filter-tab" data-filter="要確認">? 要確認</button>
+        </div>
+        <input type="text" class="search-input" id="searchBox" placeholder="取引先名・登録番号・根拠で絞り込み…">
+      </div>
+
+      <!-- Table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:42px;">No.</th>
+              <th style="width:24%;">取引先名（入力／正規化後）</th>
+              <th style="width:18%;">登録番号・形式検証</th>
+              <th style="width:11%;">判定</th>
+              <th style="width:28%;">照合根拠・公表データ名</th>
+              <th style="width:12%;">確認メモ</th>
+              <th class="col-action" style="width:84px;">操作</th>
+            </tr>
+          </thead>
+          <tbody id="resultTbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Compliance & Scope Disclaimer -->
+      <div class="notice-box" style="margin-top:14px;">
+        <strong>ご利用にあたっての大切な前提（税理士法・公表データ境界）：</strong><br>
+        ・本ツールは、入力された取引先リストの形式検証およびお手元の公表データCSVとの事前突合を補助するローカル集計ツールです。<strong>「見当たらない」は「未登録」を意味しません</strong>（基準日以降の新規登録・商号変更・入力誤り等の可能性があります）。<br>
+        ・税額計算、控除割合の適用判定、確定申告の作成代行などの税務判断は行いません。最終確認は必ず国税庁「適格請求書発行事業者公表サイト」および顧問税理士・管轄税務署にてご確認ください。<br>
+        ・入力された取引先リスト・公表データはブラウザ内メモリのみで処理され、外部サーバーへ送信・保存されません。作業終了後は右上の「全データ消去」で画面データを消去できます。
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function() {
+  'use strict';
+
+  const SAMPLE_MASTER = [{"reg_no": "T6000001000101", "name": "株式会社サンプル青葉製作所", "status": "登録済み", "effective_date": "2023-10-01", "change_date": "", "address": "東京都サンプル区1-2-3"}, {"reg_no": "T4000001000202", "name": "株式会社サンプル東雲印刷", "status": "登録済み", "effective_date": "2023-10-01", "change_date": "", "address": "神奈川県サンプル市2-4-5"}, {"reg_no": "T2000001000303", "name": "サンプル物流サービス株式会社", "status": "登録済み", "effective_date": "2024-04-01", "change_date": "", "address": "埼玉県サンプル市3-6-7"}, {"reg_no": "T9000001000404", "name": "合同会社サンプル北風デザイン", "status": "登録済み", "effective_date": "2023-10-01", "change_date": "", "address": "大阪府サンプル市4-8-9"}, {"reg_no": "T7000001000505", "name": "株式会社サンプル白樺商事", "status": "取消", "effective_date": "2023-10-01", "change_date": "2026-06-30", "address": "愛知県サンプル市5-1-2"}, {"reg_no": "T5000001000606", "name": "有限会社サンプル若葉電機", "status": "失効", "effective_date": "2023-10-01", "change_date": "2025-12-31", "address": "福岡県サンプル市6-3-4"}, {"reg_no": "T3000001000707", "name": "株式会社サンプル新星設備工業", "status": "登録済み", "effective_date": "2023-10-01", "change_date": "", "address": "千葉県サンプル市7-5-6"}, {"reg_no": "T1000001000808", "name": "株式会社サンプル中央文具", "status": "登録済み", "effective_date": "2023-10-01", "change_date": "", "address": "東京都サンプル区8-7-8"}, {"reg_no": "T2000001001111", "name": "株式会社サンプル港湾梱包", "status": "登録済み", "effective_date": "2024-01-01", "change_date": "", "address": "兵庫県サンプル市9-1-1"}];
+  const SAMPLE_VENDORS = [{"name": "株式会社サンプル青葉製作所", "reg_no": "T6000001000101", "address": "東京都サンプル区", "memo": "主要仕入先"}, {"name": "(株)サンプル東雲印刷", "reg_no": "T4000001000202", "address": "神奈川県サンプル市", "memo": "名刺・封筒"}, {"name": "サンプル物流サービス（株）", "reg_no": "Ｔ2000001000303", "address": "埼玉県サンプル市", "memo": "全角T入力例"}, {"name": "合同会社サンプル北風デザイン", "reg_no": "T9000001000404", "address": "大阪府サンプル市", "memo": "外注デザイン"}, {"name": "株式会社サンプル白樺商事", "reg_no": "T7000001000505", "address": "愛知県サンプル市", "memo": "2026年6月取消例"}, {"name": "有限会社サンプル若葉電機", "reg_no": "T5000001000606", "address": "福岡県サンプル市", "memo": "失効検出例"}, {"name": "サンプル新星メンテナンス株式会社", "reg_no": "T3000001000707", "address": "千葉県サンプル市", "memo": "商号変更の疑い"}, {"name": "株式会社サンプル中央文具", "reg_no": "T1000001000808", "address": "東京都サンプル区", "memo": "事務用品"}, {"name": "株式会社サンプル中央文具（支店）", "reg_no": "T1000001000808", "address": "東京都サンプル区", "memo": "番号重複例"}, {"name": "株式会社サンプル南風フーズ", "reg_no": "T8000001000909", "address": "北海道サンプル市", "memo": "マスタ未掲載例"}, {"name": "株式会社サンプル朝霧システム", "reg_no": "T5000001001010", "address": "京都府サンプル市", "memo": "チェック数字誤り例"}, {"name": "株式会社サンプル港湾梱包", "reg_no": "", "address": "兵庫県サンプル市", "memo": "番号未入力・名称一致例"}];
+
+  let masterList = SAMPLE_MASTER.map(x => ({ ...x }));
+  let vendorRows = [];
+  let currentFilter = 'ALL';
+  let searchQuery = '';
+
+  // Utilities
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.remove('show'), 2400);
+  }
+
+  function toHalfWidth(str) {
+    return (str || '').replace(/[！-～]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
+                      .replace(/　/g, ' ');
+  }
+
+  function normalizeCompanyName(name) {
+    let s = toHalfWidth(name || '').trim();
+    s = s.replace(/[‐‑‒–—―ー−]/g, 'ー');
+    s = s.replace(/[\(（]\s*株\s*[\)）]|㈱/g, '株式会社');
+    s = s.replace(/[\(（]\s*有\s*[\)）]|㈲/g, '有限会社');
+    s = s.replace(/[\(（]\s*同\s*[\)）]/g, '合同会社');
+    s = s.replace(/\s+/g, '');
+    return s;
+  }
+
+  function normalizeRegNo(raw) {
+    if (!raw) return '';
+    let s = toHalfWidth(String(raw)).toUpperCase().replace(/[\s\-‐ー]/g, '');
+    if (/^\d{13}$/.test(s)) s = 'T' + s;
+    return s;
+  }
+
+  // Official NTA 13-digit Corporate Number check-digit formula
+  function verifyCheckDigit(regNo) {
+    if (!regNo) return { state: 'empty', label: '番号未入力' };
+    if (!/^T\d{13}$/.test(regNo)) {
+      return { state: 'format_err', label: '形式誤り（T+13桁ではありません）' };
+    }
+    const digits = regNo.slice(1); // 13 digits
+    const cd = parseInt(digits[0], 10);
+    const body = digits.slice(1); // 12 digits
+    let sum = 0;
+    for (let i = 0; i < 12; i++) {
+      const posFromRight = i + 1;
+      const d = parseInt(body[11 - i], 10);
+      const q = (posFromRight % 2 === 1) ? 1 : 2;
+      sum += d * q;
+    }
+    const expected = 9 - (sum % 9);
+    if (cd === expected) {
+      return { state: 'ok', label: 'チェック数字正常' };
+    }
+    return { state: 'cd_err', label: 'チェック数字不一致（入力ミス疑い）', expected };
+  }
+
+  function parseCsvText(text) {
+    const lines = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n').filter(l => l.trim() !== '');
+    if (!lines.length) return [];
+    const delimiter = lines[0].includes('\t') ? '\t' : ',';
+    return lines.map(line => {
+      const out = [];
+      let cur = '', inQ = false;
+      for (let i = 0; i < line.length; i++) {
+        const c = line[i];
+        if (c === '"') {
+          if (inQ && line[i+1] === '"') { cur += '"'; i++; }
+          else inQ = !inQ;
+        } else if (c === delimiter && !inQ) {
+          out.push(cur.trim()); cur = '';
+        } else {
+          cur += c;
+        }
+      }
+      out.push(cur.trim());
+      return out;
+    });
+  }
+
+  function readFileSmart(file, callback) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const buf = new Uint8Array(reader.result);
+      let text = new TextDecoder('utf-8').decode(buf);
+      if (text.includes('\uFFFD')) {
+        try { text = new TextDecoder('shift_jis').decode(buf); } catch (e) {}
+      }
+      if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+      callback(text);
+    };
+    reader.readAsArrayBuffer(file);
+  }
+
+  function evaluateAll() {
+    const masterByReg = new Map();
+    const masterByNormName = new Map();
+    masterList.forEach(m => {
+      const r = normalizeRegNo(m.reg_no);
+      if (r) masterByReg.set(r, m);
+      const nn = normalizeCompanyName(m.name);
+      if (nn) masterByNormName.set(nn, m);
+    });
+
+    // Count duplicate T numbers
+    const regCounts = new Map();
+    vendorRows.forEach(v => {
+      const r = normalizeRegNo(v.reg_no);
+      if (r) regCounts.set(r, (regCounts.get(r) || 0) + 1);
+    });
+
+    vendorRows.forEach(v => {
+      v.normName = normalizeCompanyName(v.name);
+      v.normReg = normalizeRegNo(v.reg_no);
+      v.cd = verifyCheckDigit(v.normReg);
+      v.isDup = v.normReg && (regCounts.get(v.normReg) > 1);
+
+      let autoStatus = '要確認';
+      let reason = '';
+      let matchedName = '';
+
+      if (v.cd.state === 'empty') {
+        const byName = masterByNormName.get(v.normName);
+        if (byName) {
+          autoStatus = '要確認';
+          matchedName = byName.name + '（' + byName.reg_no + '）';
+          reason = '登録番号未入力・名称一致候補あり（要番号確認）';
+        } else {
+          autoStatus = '要確認';
+          reason = '登録番号未入力（マスタに名称一致なし）';
+        }
+      } else if (v.cd.state === 'format_err' || v.cd.state === 'cd_err') {
+        autoStatus = '要確認';
+        reason = v.cd.label + '（請求書原本の桁数・数字を再確認）';
+      } else {
+        const hit = masterByReg.get(v.normReg);
+        if (!hit) {
+          autoStatus = '要確認';
+          reason = '手元マスタに見当たらず（見当たらない≠未登録・公表サイトで要確認）';
+        } else {
+          matchedName = hit.name;
+          const hitNorm = normalizeCompanyName(hit.name);
+          const nameDiff = hitNorm && v.normName && (hitNorm !== v.normName);
+          if (hit.status === '取消') {
+            autoStatus = '取消';
+            reason = '登録取消を検出' + (hit.change_date ? '（取消日：' + hit.change_date + '）' : '');
+          } else if (hit.status === '失効') {
+            autoStatus = '失効';
+            reason = '登録失効を検出' + (hit.change_date ? '（失効日：' + hit.change_date + '）' : '');
+          } else if (nameDiff) {
+            autoStatus = '要確認';
+            reason = '番号一致だが公表名称と不一致（商号変更・入力誤りの可能性）';
+          } else {
+            autoStatus = '登録済み';
+            reason = 'マスタ一致' + (hit.effective_date ? '（登録日：' + hit.effective_date + '）' : '');
+          }
+        }
+      }
+
+      if (v.isDup) {
+        reason += ' ／ 【重複】同一登録番号が複数行あり';
+      }
+
+      v.autoStatus = autoStatus;
+      v.status = v.manualFlag ? '要確認' : autoStatus;
+      v.reason = v.manualFlag ? ('【手動で要確認に設定】' + reason) : reason;
+      v.matchedName = matchedName;
+    });
+
+    renderTable();
+  }
+
+  function badgeHtml(status) {
+    if (status === '登録済み') return '<span class="badge badge-ok">✓ 登録済み</span>';
+    if (status === '取消') return '<span class="badge badge-cancel">△ 取消</span>';
+    if (status === '失効') return '<span class="badge badge-expired">× 失効</span>';
+    return '<span class="badge badge-check">? 要確認</span>';
+  }
+
+  function escapeHtml(s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function renderTable() {
+    const total = vendorRows.length;
+    let cOk = 0, cCancel = 0, cExpired = 0, cCheck = 0, cCdErr = 0, cDup = 0;
+    vendorRows.forEach(v => {
+      if (v.status === '登録済み') cOk++;
+      else if (v.status === '取消') cCancel++;
+      else if (v.status === '失効') cExpired++;
+      else cCheck++;
+      if (v.cd.state === 'cd_err' || v.cd.state === 'format_err') cCdErr++;
+      if (v.isDup) cDup++;
+    });
+
+    document.getElementById('kpiTotal').textContent = total;
+    document.getElementById('kpiOk').textContent = cOk;
+    document.getElementById('kpiCancel').textContent = cCancel;
+    document.getElementById('kpiExpired').textContent = cExpired;
+    document.getElementById('kpiCheck').textContent = cCheck;
+    document.getElementById('kpiDup').textContent = '重複番号：' + cDup + '件';
+    document.getElementById('kpiCdErr').textContent = '形式・数字誤り：' + cCdErr + '件';
+
+    const baseDate = document.getElementById('baseDateInput').value.trim() || '未設定';
+    document.getElementById('legendBaseDate').textContent = baseDate;
+    document.getElementById('printBaseDate').textContent = baseDate;
+    const now = new Date();
+    document.getElementById('printNow').textContent =
+      now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0') + ' ' +
+      String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
+
+    const q = toHalfWidth(searchQuery).toLowerCase().trim();
+    const filtered = vendorRows.filter(v => {
+      if (currentFilter !== 'ALL' && v.status !== currentFilter) return false;
+      if (!q) return true;
+      const hay = (v.name + ' ' + v.normName + ' ' + v.normReg + ' ' + v.reason + ' ' + v.matchedName + ' ' + (v.memo || '')).toLowerCase();
+      return hay.includes(q);
+    });
+
+    const tbody = document.getElementById('resultTbody');
+    if (!filtered.length) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:28px;color:var(--muted);">該当するデータがありません。上の「サンプル12社を読み込む」またはCSV読込からお試しください。</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = filtered.map((v, idx) => {
+      const cdClass = v.cd.state === 'ok' ? 'cd-ok' : (v.cd.state === 'empty' ? 'cd-empty' : 'cd-ng');
+      const normDiffNote = (v.normName && v.normName !== v.name.replace(/\s+/g,''))
+        ? '<span class="sub-norm">正規化：' + escapeHtml(v.normName) + '</span>' : '';
+      const matchedLine = v.matchedName
+        ? '<div class="sub-norm" style="color:var(--ink);margin-top:3px;">公表名：' + escapeHtml(v.matchedName) + '</div>' : '';
+      const btnLabel = v.manualFlag ? '手動解除' : '要確認にする';
+
+      return `<tr>
+        <td class="mono">${idx + 1}</td>
+        <td><strong>${escapeHtml(v.name || '（名称未入力）')}</strong>${normDiffNote}</td>
+        <td>
+          <div class="mono" style="font-weight:600;">${escapeHtml(v.normReg || '—')}</div>
+          <div class="${cdClass}">${escapeHtml(v.cd.label)}</div>
+        </td>
+        <td>${badgeHtml(v.status)}</td>
+        <td>
+          <div>${escapeHtml(v.reason)}</div>
+          ${matchedLine}
+        </td>
+        <td><input type="text" class="memo-input" data-id="${v.id}" value="${escapeHtml(v.memo || '')}" placeholder="メモ入力"></td>
+        <td class="col-action">
+          <button type="button" class="btn btn-sm" data-toggle="${v.id}">${btnLabel}</button>
+        </td>
+      </tr>`;
+    }).join('');
+  }
+
+  function importVendorTable(rows) {
+    if (!rows.length) return;
+    let start = 0;
+    const header = rows[0].join(' ');
+    let idxName = 0, idxReg = 1, idxMemo = 3;
+    if (/取引先|社名|名称|会社|name/i.test(header) || /登録番号|番号|T番号/i.test(header)) {
+      start = 1;
+      rows[0].forEach((col, i) => {
+        if (/取引先|社名|名称|会社|name/i.test(col)) idxName = i;
+        else if (/登録番号|インボイス|番号|reg/i.test(col)) idxReg = i;
+        else if (/メモ|備考|memo/i.test(col)) idxMemo = i;
+      });
+    }
+    const imported = [];
+    for (let i = start; i < rows.length; i++) {
+      const r = rows[i];
+      if (!r.some(c => c.trim())) continue;
+      imported.push({
+        id: 'v_' + Date.now() + '_' + i,
+        name: r[idxName] || '',
+        reg_no: r[idxReg] || '',
+        memo: r[idxMemo] || '',
+        manualFlag: false
+      });
+    }
+    if (!imported.length) {
+      showToast('有効なデータ行が見つかりませんでした');
+      return;
+    }
+    vendorRows = imported;
+    evaluateAll();
+    showToast(imported.length + '件の取引先を読み込み、照合しました');
+  }
+
+  function importMasterTable(rows, filename) {
+    if (rows.length < 2) {
+      showToast('公表データCSVの行数が不足しています');
+      return;
+    }
+    const h = rows[0];
+    let iReg = 0, iName = 1, iStatus = 2, iEff = 3, iChg = 4;
+    h.forEach((col, i) => {
+      if (/登録番号|番号|reg/i.test(col)) iReg = i;
+      else if (/名称|事業者名|商号|name/i.test(col)) iName = i;
+      else if (/区分|状態|status/i.test(col)) iStatus = i;
+      else if (/登録年月日|登録日/i.test(col)) iEff = i;
+      else if (/取消|失効/i.test(col)) iChg = i;
+    });
+    const list = [];
+    for (let i = 1; i < rows.length; i++) {
+      const r = rows[i];
+      const reg = normalizeRegNo(r[iReg] || '');
+      if (!reg) continue;
+      let st = (r[iStatus] || '登録済み').trim();
+      if (/取消/.test(st)) st = '取消';
+      else if (/失効/.test(st)) st = '失効';
+      else st = '登録済み';
+      list.push({
+        reg_no: reg,
+        name: r[iName] || '',
+        status: st,
+        effective_date: r[iEff] || '',
+        change_date: r[iChg] || ''
+      });
+    }
+    if (!list.length) {
+      showToast('公表データから有効な登録番号を読み取れませんでした');
+      return;
+    }
+    masterList = list;
+    document.getElementById('masterStatus').textContent = '読込済：' + filename + '（' + list.length + '件）';
+    evaluateAll();
+    showToast('公表マスタ ' + list.length + '件を読み込み、再照合しました');
+  }
+
+  function downloadCsv(filename, rows) {
+    const csvText = rows.map(r => r.map(cell => {
+      const s = String(cell ?? '');
+      return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    }).join(',')).join('\r\n');
+    const blob = new Blob(['\uFEFF' + csvText], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  // Event bindings
+  document.getElementById('btnLoadSample').addEventListener('click', () => {
+    masterList = SAMPLE_MASTER.map(x => ({ ...x }));
+    document.getElementById('masterStatus').textContent = '現在：内蔵サンプル公表データ（9社・架空）で照合中';
+    document.getElementById('baseDateInput').value = '2026-12-01（サンプル基準日）';
+    vendorRows = SAMPLE_VENDORS.map((x, i) => ({ id: 's_' + i, ...x, manualFlag: false }));
+    currentFilter = 'ALL';
+    document.querySelectorAll('.filter-tab').forEach(b => b.classList.toggle('active', b.dataset.filter === 'ALL'));
+    evaluateAll();
+    showToast('サンプル12社を読み込みました');
+  });
+
+  document.getElementById('btnClearAll').addEventListener('click', () => {
+    vendorRows = [];
+    document.getElementById('pasteArea').value = '';
+    document.getElementById('searchBox').value = '';
+    searchQuery = '';
+    evaluateAll();
+    showToast('画面上の全データを消去しました');
+  });
+
+  document.getElementById('btnPickVendor').addEventListener('click', () => document.getElementById('vendorFile').click());
+  document.getElementById('vendorFile').addEventListener('change', e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    readFileSmart(f, txt => importVendorTable(parseCsvText(txt)));
+    e.target.value = '';
+  });
+
+  document.getElementById('btnPickMaster').addEventListener('click', () => document.getElementById('masterFile').click());
+  document.getElementById('masterFile').addEventListener('change', e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    readFileSmart(f, txt => importMasterTable(parseCsvText(txt), f.name));
+    e.target.value = '';
+  });
+
+  // Drag & Drop
+  [['vendorDrop', (f) => readFileSmart(f, txt => importVendorTable(parseCsvText(txt)))],
+   ['masterDrop', (f) => readFileSmart(f, txt => importMasterTable(parseCsvText(txt), f.name))]
+  ].forEach(([id, fn]) => {
+    const el = document.getElementById(id);
+    el.addEventListener('dragover', e => { e.preventDefault(); el.classList.add('dragover'); });
+    el.addEventListener('dragleave', () => el.classList.remove('dragover'));
+    el.addEventListener('drop', e => {
+      e.preventDefault();
+      el.classList.remove('dragover');
+      if (e.dataTransfer.files[0]) fn(e.dataTransfer.files[0]);
+    });
+  });
+
+  document.getElementById('btnParsePaste').addEventListener('click', () => {
+    const txt = document.getElementById('pasteArea').value.trim();
+    if (!txt) { showToast('貼り付け欄が空です'); return; }
+    importVendorTable(parseCsvText(txt));
+  });
+
+  document.getElementById('btnAddOne').addEventListener('click', () => {
+    const name = document.getElementById('addName').value.trim();
+    const reg = document.getElementById('addRegNo').value.trim();
+    const memo = document.getElementById('addMemo').value.trim();
+    if (!name && !reg) { showToast('取引先名または登録番号を入力してください'); return; }
+    vendorRows.unshift({ id: 'one_' + Date.now(), name, reg_no: reg, memo, manualFlag: false });
+    document.getElementById('addName').value = '';
+    document.getElementById('addRegNo').value = '';
+    document.getElementById('addMemo').value = '';
+    evaluateAll();
+    showToast('1件追加して照合しました');
+  });
+
+  document.getElementById('baseDateInput').addEventListener('input', renderTable);
+  document.getElementById('searchBox').addEventListener('input', e => {
+    searchQuery = e.target.value;
+    renderTable();
+  });
+
+  document.getElementById('filterTabs').addEventListener('click', e => {
+    const btn = e.target.closest('.filter-tab');
+    if (!btn) return;
+    currentFilter = btn.dataset.filter;
+    document.querySelectorAll('.filter-tab').forEach(b => b.classList.toggle('active', b === btn));
+    renderTable();
+  });
+
+  document.getElementById('resultTbody').addEventListener('click', e => {
+    const btn = e.target.closest('[data-toggle]');
+    if (!btn) return;
+    const row = vendorRows.find(v => v.id === btn.dataset.toggle);
+    if (!row) return;
+    row.manualFlag = !row.manualFlag;
+    evaluateAll();
+    showToast(row.manualFlag ? '「要確認」に設定しました' : '手動「要確認」を解除しました');
+  });
+
+  document.getElementById('resultTbody').addEventListener('input', e => {
+    const inp = e.target.closest('.memo-input');
+    if (!inp) return;
+    const row = vendorRows.find(v => v.id === inp.dataset.id);
+    if (row) row.memo = inp.value;
+  });
+
+  document.getElementById('btnPrint').addEventListener('click', () => {
+    renderTable();
+    window.print();
+  });
+
+  document.getElementById('btnExportCsv').addEventListener('click', () => {
+    if (!vendorRows.length) { showToast('出力するデータがありません'); return; }
+    const baseDate = document.getElementById('baseDateInput').value.trim() || '未設定';
+    const rows = [
+      ['使用データ基準日', baseDate, '※「見当たらない」は「未登録」を意味しません'],
+      ['No.', '取引先名（入力）', '取引先名（正規化）', '登録番号', '形式検証', '判定', '照合根拠', '公表事業者名', '確認メモ']
+    ];
+    vendorRows.forEach((v, i) => {
+      rows.push([i+1, v.name, v.normName, v.normReg, v.cd.label, v.status, v.reason, v.matchedName, v.memo || '']);
+    });
+    downloadCsv('invoice_shogo_result.csv', rows);
+    showToast('Excel用CSV（UTF-8 BOM付き）を出力しました');
+  });
+
+  document.getElementById('btnDownloadVendorSample').addEventListener('click', () => {
+    const rows = [['取引先名', '登録番号', '所在地', 'メモ']];
+    SAMPLE_VENDORS.forEach(v => rows.push([v.name, v.reg_no, v.address, v.memo]));
+    downloadCsv('sample_torihikisaki.csv', rows);
+    showToast('取引先サンプルCSVを出力しました');
+  });
+
+  document.getElementById('btnDownloadMasterSample').addEventListener('click', () => {
+    const rows = [['登録番号', '公表事業者名', '区分', '登録年月日', '取消・失効年月日', '所在地']];
+    SAMPLE_MASTER.forEach(m => rows.push([m.reg_no, m.name, m.status, m.effective_date, m.change_date, m.address]));
+    downloadCsv('sample_kohyo_master.csv', rows);
+    showToast('公表マスタサンプルCSVを出力しました');
+  });
+
+  // Initial load with sample 12 fictional companies
+  vendorRows = SAMPLE_VENDORS.map((x, i) => ({ id: 's_' + i, ...x, manualFlag: false }));
+  evaluateAll();
+})();
+</script>
+</body>
+</html>
