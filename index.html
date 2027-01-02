@@ -491,9 +491,169 @@ td:last-child, th:last-child { border-right: none; }
   .badge { border: 1px solid #333 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .notice-box { margin-top: 8px; padding: 6px 10px; font-size: 9.5px; border: 1px solid #888; }
 }
+
+  /* 同系列実務道具 相互リンクフッター（印刷時非表示） */
+  .series-crosslink {
+    background: #F4F1EA;
+    border-top: 1px solid #D8D2C5;
+    color: #2B2824;
+    padding: 18px 20px 24px;
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    font-size: 12.5px;
+    line-height: 1.7;
+  }
+  .series-crosslink-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .series-crosslink-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .series-crosslink-title {
+    font-weight: 700;
+    color: #1F2421;
+    font-size: 13px;
+  }
+  .series-crosslink-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+  }
+  .series-crosslink a {
+    color: #1D3557;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .series-crosslink a:hover {
+    color: #A64B33;
+  }
+  @media print {
+    .series-crosslink { display: none !important; }
+  }
+
 </style>
+
+  <style id="trial-guard-style">
+    .trial-sticky-bar {
+      position: sticky; top: 0; z-index: 9998;
+      background: #273A52; color: #FAF8F4;
+      border-bottom: 1px solid rgba(255,255,255,0.18);
+      padding: 8px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 12.5px; letter-spacing: 0.03em;
+    }
+    .trial-sticky-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .trial-pill {
+      border: 1px solid rgba(250,248,244,0.5); color: #FAF8F4; font-weight: 600; font-size: 11px;
+      padding: 2px 9px; border-radius: 2px; letter-spacing: 0.06em; white-space: nowrap;
+    }
+    .trial-sticky-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .trial-btn-note {
+      color: #E8EEF5; text-decoration: none; border-bottom: 1px solid rgba(232,238,245,0.48);
+      padding: 3px 2px; font-size: 12px; white-space: nowrap;
+    }
+    .trial-btn-buy {
+      background: #FAF8F4; color: #273A52; text-decoration: none;
+      padding: 5px 14px; border-radius: 3px; font-size: 12px; font-weight: 600; white-space: nowrap;
+    }
+    .trial-buy-short { display: none; }
+    @media (max-width: 640px) {
+      .trial-sticky-bar { padding: 6px 12px; flex-wrap: nowrap; gap: 8px; }
+      .trial-desc-text, .trial-btn-note { display: none !important; }
+      .trial-buy-full { display: none; }
+      .trial-buy-short { display: inline; }
+      .trial-btn-buy { padding: 4px 10px; font-size: 11.5px; }
+    }
+    .trial-modal-backdrop {
+      position: fixed; inset: 0; z-index: 10000;
+      background: rgba(20,26,34,0.52);
+      display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .trial-modal-backdrop.open { display: flex; }
+    .trial-modal {
+      background: #FAF8F4; color: #1E2421; max-width: 460px; width: 100%;
+      border: 1px solid #D6D0C2; border-radius: 4px;
+      padding: 26px 26px 20px; box-shadow: 0 12px 32px rgba(0,0,0,0.16);
+    }
+    .trial-modal h3 { margin: 0 0 12px; font-size: 18px; font-weight: 600; line-height: 1.45; }
+    .trial-modal p { margin: 0 0 16px; font-size: 13.5px; line-height: 1.8; color: #4A524E; }
+    .trial-modal ul { margin: 0 0 20px; padding-left: 18px; font-size: 13px; line-height: 1.8; color: #2D3532; }
+    .trial-modal-btns { display: flex; flex-direction: column; gap: 10px; }
+    .trial-modal-primary {
+      display: block; text-align: center; background: #273A52; color: #FAF8F4;
+      text-decoration: none; font-weight: 600; font-size: 13.5px; padding: 11px 16px; border-radius: 3px;
+    }
+    .trial-modal-secondary {
+      display: block; text-align: center; background: transparent; color: #1E2421;
+      text-decoration: none; font-weight: 500; font-size: 12.5px; padding: 9px 14px; border-radius: 3px;
+      border: 1px solid #CCC6B8;
+    }
+    .trial-modal-close {
+      background: transparent; border: none; color: #68726E; font-size: 12px; cursor: pointer; padding: 6px;
+    }
+    @media print { .trial-sticky-bar, .trial-modal-backdrop { display: none !important; } }
+  </style>
+  <!-- Google tag (gtag.js) - Online Trial Demo Only -->
+  <script id="ga4-demo-tag" async src="https://www.googletagmanager.com/gtag/js?id=G-3YSLPQP97S"></script>
+  <script id="ga4-demo-init">
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3YSLPQP97S', { page_title: document.title, tool_name: '05_invoice_check' });
+  </script>
+<!-- SEO_OGP_START -->
+  <meta name="google-site-verification" content="im_ICyKCXmq32oRIU382xAmwbsUxSHVIakBdVUog61w" />
+  <meta name="description" content="取引先リストを外部送信せず、ブラウザ内でT+13桁の形式・チェック数字検証と4色判定、税理士提出用A4控表出力まで完結。" />
+  <link rel="canonical" href="https://hxiuying960-eng.github.io/anshinyoyaku-demo/invoice-check/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="安心予約サポート｜小さな店舗と現場の実務道具箱" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:title" content="インボイス登録番号（T+13桁）CSV一括照合ワークシート｜4色判定・A4横向き控表（無料お試し）" />
+  <meta property="og:description" content="取引先リストを外部送信せず、ブラウザ内でT+13桁の形式・チェック数字検証と4色判定、税理士提出用A4控表出力まで完結。" />
+  <meta property="og:url" content="https://hxiuying960-eng.github.io/anshinyoyaku-demo/invoice-check/" />
+  <meta property="og:image" content="https://hxiuying960-eng.github.io/anshinyoyaku-demo/ogp/invoice-check.png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="670" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="インボイス登録番号（T+13桁）CSV一括照合ワークシート｜4色判定・A4横向き控表（無料お試し）" />
+  <meta name="twitter:description" content="取引先リストを外部送信せず、ブラウザ内でT+13桁の形式・チェック数字検証と4色判定、税理士提出用A4控表出力まで完結。" />
+  <meta name="twitter:image" content="https://hxiuying960-eng.github.io/anshinyoyaku-demo/ogp/invoice-check.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"インボイス登録番号（T+13桁）CSV一括照合ワークシート｜4色判定・A4横向き控表（無料お試し）","description":"取引先リストを外部送信せず、ブラウザ内でT+13桁の形式・チェック数字検証と4色判定、税理士提出用A4控表出力まで完結。","url":"https://hxiuying960-eng.github.io/anshinyoyaku-demo/invoice-check/","image":"https://hxiuying960-eng.github.io/anshinyoyaku-demo/ogp/invoice-check.png","inLanguage":"ja","applicationCategory":"BusinessApplication","operatingSystem":"Windows 10/11, macOS 12+","offers":{"@type":"Offer","price":"1980","priceCurrency":"JPY","availability":"https://schema.org/InStock","url":"https://anshinyoyaku.booth.pm/items/9569575"}}</script>
+  <!-- SEO_OGP_END -->
 </head>
 <body>
+
+  <div class="trial-sticky-bar no-print">
+    <div class="trial-sticky-left">
+      <span class="trial-pill">無料お試し</span>
+      <span class="trial-desc-text">サンプル12社での4色判定・チェック数字検証をそのままお試しいただけます（お試し画面の操作に登録不要）</span>
+    </div>
+    <div class="trial-sticky-actions">
+      <a class="trial-btn-note" href="https://note.com/anshinyoyaku" target="_blank" rel="noopener">noteの解説を読む</a>
+      <a class="trial-btn-buy" href="https://anshinyoyaku.booth.pm/items/9569575" target="_blank" rel="noopener"><span class="trial-buy-full">製品版を見る（買い切り ¥1,980） →</span><span class="trial-buy-short">製品版 ¥1,980 →</span></a>
+    </div>
+  </div>
+  <div class="trial-modal-backdrop no-print" id="trialUpgradeModal" role="dialog" aria-modal="true">
+    <div class="trial-modal">
+      <h3>製品版のご案内<br><small style="display:block;margin-top:4px;font-size:13px;font-weight:500;color:#5A625E;">買い切り ¥1,980 ／ 月額料金なし</small></h3>
+      <p id="trialModalReason">A4横向き印刷控表および照合結果CSVの保存は、製品版でお使いいただけます。</p>
+      <ul>
+        <li>取引先CSVの照合結果をExcel用CSV（BOMつきUTF-8）で書き出せます</li>
+        <li>A4横向きの印刷控表・PDF保存が透かしなしでお使いいただけます</li>
+        <li>ネット接続不要・外部送信ゼロで、手元のパソコンだけでずっと使えます</li>
+      </ul>
+      <div class="trial-modal-btns">
+        <a class="trial-modal-primary" href="https://anshinyoyaku.booth.pm/items/9569575" target="_blank" rel="noopener">BOOTHで製品版を受け取る（¥1,980） →</a>
+        <a class="trial-modal-secondary" href="https://note.com/anshinyoyaku" target="_blank" rel="noopener">noteで詳しい使い方を読む</a>
+        <button type="button" class="trial-modal-close" id="trialModalCloseBtn">お試し画面にもどる</button>
+      </div>
+    </div>
+  </div>
 
 <header class="site-header">
   <div class="header-inner">
@@ -1189,5 +1349,53 @@ td:last-child, th:last-child { border-right: none; }
   evaluateAll();
 })();
 </script>
+
+  <script>
+    (function(){
+      var modal = document.getElementById('trialUpgradeModal');
+      var reasonEl = document.getElementById('trialModalReason');
+      var closeBtn = document.getElementById('trialModalCloseBtn');
+      window.__openTrialUpgrade = function(reason) {
+        if (typeof gtag === 'function') gtag('event', 'trial_upgrade_modal', { tool_name: '05_invoice_check' });
+        if (reason) reasonEl.textContent = reason;
+        modal.classList.add('open');
+      };
+      closeBtn.addEventListener('click', function(){ modal.classList.remove('open'); });
+      modal.addEventListener('click', function(e){ if (e.target === modal) modal.classList.remove('open'); });
+      window.print = function() {
+        window.__openTrialUpgrade('A4横向きの印刷控表・PDF保存は、製品版（買い切り ¥1,980）でお使いいただけます。');
+      };
+      document.addEventListener('click', function(e) {
+        var btn = e.target && e.target.closest ? e.target.closest('button') : null;
+        if (!btn) return;
+        var txt = btn.textContent || '';
+        if (/CSVを出力|CSV書き出し|CSV保存|印刷|PDF保存/.test(txt)) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          window.__openTrialUpgrade('照合結果CSVの保存およびA4横向き印刷・PDF保存は、製品版（買い切り ¥1,980）でお使いいただけます。');
+        }
+      }, true);
+    })();
+  </script>
+
+<aside class="series-crosslink no-print" id="seriesCrosslink" aria-label="同シリーズの実務道具一覧">
+  <div class="series-crosslink-inner">
+    <div class="series-crosslink-head">
+      <span class="series-crosslink-title">安心予約サポート｜同シリーズの買い切り実務道具（無料お試し・各 ¥1,980）</span>
+      <span><a href="https://hxiuying960-eng.github.io/anshinyoyaku-demo/" target="_blank" rel="noopener"><strong>→ 全8ツール無料お試し総目録を見る</strong></a>　｜　<a href="https://anshinyoyaku.booth.pm/" target="_blank" rel="noopener">BOOTHショップ一覧</a></span>
+    </div>
+    <div class="series-crosslink-links">
+      <a href="https://hxiuying960-eng.github.io/anshinyoyaku-demo/koji-daicho/" target="_blank" rel="noopener">① A4工事写真台帳（3枚組）</a>
+      <a href="https://hxiuying960-eng.github.io/anshinyoyaku-demo/invoice-check/" target="_blank" rel="noopener">② インボイス登録番号CSV照合</a>
+      <a href="https://hxiuying960-eng.github.io/anshinyoyaku-demo/tenpo-kotoba/" target="_blank" rel="noopener">③ 飲食店 原価試算＆価格改定案内</a>
+      <a href="https://hxiuying960-eng.github.io/taikyo-seisan-factsheet-20270102/" target="_blank" rel="noopener">④ 退去精算・立ち会い確定事実シート</a>
+      <a href="https://hxiuying960-eng.github.io/izakaya-prep-order-20261230/" target="_blank" rel="noopener">⑤ 飲食店 仕込み・FAX/LINE発注</a>
+      <a href="https://hxiuying960-eng.github.io/anshinyoyaku-demo/ryoshuku-pop/" target="_blank" rel="noopener">⑥ 宿の案内札3枚組</a>
+      <a href="https://hxiuying960-eng.github.io/anshinyoyaku-demo/minpaku-check/" target="_blank" rel="noopener">⑦ 民泊 定期報告4項目の検算帳</a>
+      <a href="https://hxiuying960-eng.github.io/taxfree-refund-kit-20261228/" target="_blank" rel="noopener">⑧ 2026新制度 免税リファンド店頭POP</a>
+    </div>
+  </div>
+</aside>
+
 </body>
 </html>
